@@ -2,7 +2,7 @@ name: Auto Sync Upstream
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       force_deploy:
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.repository == 'nirsanth23/swiftdrop'
     runs-on: ubuntu-latest
 
     steps:
